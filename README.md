@@ -27,7 +27,7 @@ or automatic key-server lookup.
 
 The companion MyBB plugin publishes public keys and keeps private keys and
 cryptographic operations out of the forum. See the host-relative repository
-link [/SickGaming/mybb_cryptic-pgp_plugin](/SickGaming/mybb_cryptic-pgp_plugin).
+link [/sickprodigy/mybb_cryptic-pgp_plugin](/sickprodigy/mybb_cryptic-pgp_plugin).
 
 ## Intended MyBB workflow
 

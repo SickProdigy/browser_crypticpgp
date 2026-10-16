@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><link rel="stylesheet" href="../shared.css"></head>
+<body>
+<main class="compact">
+  <h1>CrypticPGP</h1>
+  <p id="identity">Loading identity…</p>
+  <label id="passphrase-label" for="passphrase">Unlock password</label>
+  <input id="passphrase" type="password" autocomplete="current-password">
+  <button id="unlock" type="button">Unlock for this site</button>
+  <button id="scan" type="button">Find encrypted messages</button>
+  <button id="settings" type="button">Key settings</button>
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

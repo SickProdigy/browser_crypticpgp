@@ -1,68 +1,69 @@
 # CrypticPGP
 
-CrypticPGP is a planned Firefox and Chromium extension for encrypting and
-decrypting OpenPGP messages alongside supported web applications, beginning
-with MyBB forums.
+CrypticPGP is a Firefox and Chromium extension for encrypting and decrypting
+OpenPGP messages alongside supported web applications, beginning with MyBB.
 
-CrypticPGP is browser-only. It will have no native GnuPG bridge,
-developer-operated service, analytics, telemetry, remote scripts, CDN assets,
-or automatic key-server lookup.
+It supports two local key providers:
 
-## Product direction
+- **System GnuPG** uses an optional, narrowly scoped Native Messaging helper.
+  GnuPG/Gpg4win retains the private key and gpg-agent/Pinentry handles access.
+  CrypticPGP stores only the selected fingerprint.
+- **Imported key** stores only passphrase-protected private-key armor in local,
+  non-synchronized extension storage.
 
-- Users import or generate a dedicated OpenPGP private key in an
-  extension-owned settings page.
-- Only a passphrase-encrypted private key is stored in local extension storage.
-- Key material is never placed in synchronized browser storage.
-- Passphrases and unlocked keys are never persisted.
-- Manual mode uses `activeTab` and runs only after an explicit user action.
-- Automatic integration requires optional permission for one user-approved
-  forum origin at a time.
-- Click-to-decrypt is the default. Per-site automatic decryption is an explicit
-  opt-in and works only while the vault is unlocked.
-- Plaintext is displayed in an extension-origin surface rather than inserted
-  into the forum page DOM.
-- OpenPGP dependencies are pinned and bundled at build time. Runtime network
-  loading is forbidden.
+CrypticPGP has no developer-operated service, analytics, telemetry, remote
+scripts, CDN assets, or automatic key-server lookup.
 
-The companion MyBB plugin publishes public keys and keeps private keys and
-cryptographic operations out of the forum. See the host-relative repository
-link [/sickprodigy/mybb_cryptic-pgp_plugin](/sickprodigy/mybb_cryptic-pgp_plugin).
+## Implemented MVP
 
-## Intended MyBB workflow
+- Shared Firefox and Chromium Manifest V3 builds.
+- Minimal required permissions: activeTab, scripting, and storage.
+- Optional nativeMessaging permission for system GnuPG users.
+- Imported encrypted-key validation and local storage.
+- System secret-key identity selection by fingerprint.
+- Three imported-key unlock policies: per site, per browser session, or every message.
+- Explicit active-tab scan and per-message decrypt buttons.
+- Plaintext rendered in an extension-origin frame instead of the website DOM.
+- Pinned and locally bundled OpenPGP.js dependency.
+- Native helper input limits, command allowlisting, and GnuPG timeout.
 
-1. Bob publishes his public key in the MyBB `Public PGP Key` profile field.
-2. Alice opens a private message to Bob or replies to Bob in a thread.
+This remains development software and has not received independent security review.
+
+## MyBB workflow
+
+1. Bob publishes his public key through the companion MyBB plugin.
+2. Alice opens a private message to Bob or replies in a thread.
 3. Alice writes her message.
 4. CrypticPGP offers **Encrypt Message for Bob**.
-5. CrypticPGP validates Bob's public key, warns about fingerprint changes, and
-   encrypts locally.
+5. CrypticPGP validates the public key and encrypts locally.
 6. Only armored ciphertext is placed in the MyBB editor.
-7. Alice separately chooses whether to submit the message.
+7. Alice separately chooses whether to submit.
 
-## Permission policy
+Editor-side encryption and fingerprint pinning remain tracked work. The companion repository is [/sickprodigy/mybb_cryptic-pgp_plugin](/sickprodigy/mybb_cryptic-pgp_plugin).
 
-The initial manual mode should require only:
+## Permissions
 
-- `storage` for the encrypted local vault and settings;
-- `activeTab` for temporary access after an explicit user action;
-- `scripting` to insert the packaged integration into that active tab.
+Required permissions are storage, activeTab, and scripting. Native Messaging is optional and requested only when the user selects system GnuPG. Persistent access to a specific forum origin will remain optional.
 
-CrypticPGP must not request browsing history, cookies, downloads, clipboard,
-web-request interception, native messaging, or required access to every site.
-Persistent access is requested at runtime for a specific configured forum.
+CrypticPGP does not request browsing history, cookies, downloads, clipboard, web-request interception, or required access to every website.
 
-## Project status
+## Build and test
 
-This repository currently records the agreed security direction and design
-backlog. The previous native-GnuPG prototype was intentionally excluded because
-it conflicts with the browser-only product direction. Implementation work is
-tracked in repository issues and is not yet ready for production use.
+Requirements: Node.js 20+, npm, Python 3 for native-helper tests, and GnuPG for the optional system provider.
+
+    npm ci
+    npm test
+    python3 -m unittest discover -s tests -v
+    npm run build
+
+Build output is written to dist/firefox/ and dist/chromium/.
+
+See native-host/README.md to install the optional GnuPG helper. Windows users with Kleopatra normally already have GnuPG through Gpg4win.
 
 ## Security
 
-Read `SECURITY.md` and `docs/THREAT-MODEL.md` before contributing. Never place
-real private keys, passphrases, plaintext messages, or production credentials
-in source code, fixtures, logs, or issues.
+Read SECURITY.md and docs/THREAT-MODEL.md. Never place real private keys, passphrases, plaintext messages, or production credentials in source code, fixtures, logs, or issues.
 
 ## License
+
+MIT

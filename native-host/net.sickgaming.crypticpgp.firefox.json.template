@@ -1,0 +1,7 @@
+{
+  "name": "net.sickgaming.crypticpgp",
+  "description": "Local GnuPG bridge for the CrypticPGP extension",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_extensions": ["crypticpgp@sickgaming.net"]
+}

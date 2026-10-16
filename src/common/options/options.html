@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CrypticPGP settings</title><link rel="stylesheet" href="../shared.css"></head>
+<body>
+<main>
+  <h1>CrypticPGP settings</h1>
+  <fieldset>
+    <legend>Key provider</legend>
+    <label><input type="radio" name="provider" value="imported"> Imported encrypted private key</label>
+    <label><input type="radio" name="provider" value="system"> System GnuPG / Gpg4win / Kleopatra</label>
+  </fieldset>
+
+  <section id="imported-settings">
+    <h2>Imported key</h2>
+    <p>Only passphrase-protected private keys can be stored. The key remains in local, non-synchronized extension storage.</p>
+    <label for="private-key">ASCII-armored private key</label>
+    <textarea id="private-key" rows="12" spellcheck="false"></textarea>
+    <label for="import-passphrase">Current key passphrase</label>
+    <input id="import-passphrase" type="password" autocomplete="current-password">
+    <button id="save-imported" type="button">Validate and save encrypted key</button>
+  </section>
+
+  <section id="system-settings">
+    <h2>System GnuPG</h2>
+    <p>The optional local helper asks your existing GnuPG keyring to decrypt. CrypticPGP stores only the selected fingerprint.</p>
+    <button id="connect-gpg" type="button">Connect to system GnuPG</button>
+    <label for="gpg-keys">Secret key identity</label>
+    <select id="gpg-keys" disabled></select>
+    <button id="save-gpg" type="button" disabled>Use selected fingerprint</button>
+  </section>
+
+  <h2>Unlock policy</h2>
+  <label for="unlock-policy">For imported keys</label>
+  <select id="unlock-policy">
+    <option value="site_session">Unlock separately for each site</option>
+    <option value="browser_session">Unlock once after each browser start</option>
+    <option value="each_message">Ask for every encrypted message</option>
+  </select>
+  <button id="save-policy" type="button">Save unlock policy</button>
+  <button id="remove-key" type="button" class="danger">Remove configured key</button>
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

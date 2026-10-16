@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CrypticPGP message</title><link rel="stylesheet" href="../shared.css"></head>
+<body>
+<main class="result">
+  <p id="identity"></p>
+  <form id="unlock">
+    <label for="passphrase">Key passphrase</label>
+    <input id="passphrase" type="password" autocomplete="current-password" required>
+    <button>Decrypt locally</button>
+  </form>
+  <p id="status" role="status"></p>
+  <pre id="plaintext" hidden></pre>
+</main>
+<script type="module" src="result.js"></script>
+</body>
+</html>
